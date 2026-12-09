@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMART CITY — AQTOBE 2050. Взаимное расположение графиков линейных функций</title>
+<style>
+:root{--n:#0a2a5e;--n2:#123f86;--b:#2f80ed;--lb:#e6f0ff;--g:#d4a63a;--ok:#1f9d55;--bad:#d64545;--w:#fff;--t:#14233d}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--t);background:linear-gradient(160deg,#eaf2ff,#f8fbff 60%);min-height:100vh}
+#app{max-width:1200px;margin:0 auto;padding:12px 18px 90px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--n);color:#fff;border-radius:18px;padding:10px 16px;position:sticky;top:8px;z-index:5;box-shadow:0 8px 24px #0a2a5e44}
+header b{font-size:1.05rem}header .sp{flex:1;min-width:120px}
+.bar{height:8px;background:#ffffff33;border-radius:9px;overflow:hidden;flex:1;min-width:140px}.bar i{display:block;height:100%;background:var(--g);transition:width .5s}
+.chip{background:#ffffff22;border-radius:20px;padding:5px 12px;font-weight:600;font-size:.9rem}
+button{font:inherit;cursor:pointer}
+.ib{background:#ffffff22;color:#fff;border:0;border-radius:12px;padding:7px 11px}.ib:hover{background:#ffffff44}
+#stage{margin-top:18px;animation:in .4s}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:.2em 0;color:var(--n);letter-spacing:-.02em;line-height:1.1}h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.1em 0 .3em;color:var(--n)}
+.card{background:var(--w);border-radius:22px;padding:22px;box-shadow:0 6px 24px #0a2a5e14;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,var(--n),var(--n2));color:#fff;text-align:center;padding:48px 20px}.hero h1{color:#fff}.hero p{font-size:1.2rem;opacity:.9}
+.gold{color:var(--g)}.btn{background:var(--g);color:#2b2000;border:0;border-radius:14px;padding:13px 26px;font-weight:700;font-size:1.1rem}.btn:hover{filter:brightness(1.06)}
+.btn.s{background:var(--b);color:#fff;padding:9px 18px;font-size:1rem}.btn.o{background:var(--lb);color:var(--n)}
+input[type=text],input[type=number],textarea{font:inherit;border:2px solid #cfdcf2;border-radius:12px;padding:9px 12px;width:100%}textarea{min-height:80px}
+.hero input{max-width:340px;text-align:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.op{display:block;width:100%;text-align:left;background:var(--lb);border:2px solid transparent;border-radius:12px;padding:11px 14px;margin:6px 0;font-size:1.05rem;color:var(--t)}
+.op:hover:not(:disabled){border-color:var(--b)}.op.sel{border-color:var(--b);background:#cfe3ff}.op.ok{background:#d6f5e3;border-color:var(--ok)}.op.bad{background:#fde0e0;border-color:var(--bad)}
+.gr{width:100%;max-width:440px;border-radius:16px;border:2px solid #cfdcf2;display:block;margin:auto}
+.sl{display:grid;grid-template-columns:70px 1fr 50px;align-items:center;gap:8px;margin:6px 0}.sl input{width:100%;accent-color:var(--b)}
+.c1{color:#e03a3a;font-weight:700}.c2{color:#1b6fe0;font-weight:700}
+.st{border-left:6px solid var(--g);background:#fff8e4;border-radius:12px;padding:12px 16px;margin:10px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{border:0;border-radius:12px;padding:9px 16px;background:var(--lb);color:var(--n);font-weight:600}.tabs .on{background:var(--n);color:#fff}
+.fb{margin-top:8px;font-weight:600}.good{color:var(--ok)}.warn{color:var(--bad)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffee;backdrop-filter:blur(8px);display:flex;justify-content:center;align-items:center;gap:6px;padding:10px;border-top:1px solid #d5e1f5;z-index:5}
+nav .dot{width:11px;height:11px;border-radius:50%;background:#c4d4ee;border:0;padding:0}nav .dot.on{background:var(--n);transform:scale(1.4)}nav .dot.dn{background:var(--g)}
+.modal{position:fixed;inset:0;background:#0a1a3acc;display:none;align-items:center;justify-content:center;z-index:20;padding:14px}.modal.show{display:flex}
+.mb{background:#fff;border-radius:22px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:24px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfdcf2;padding:7px 10px;text-align:left;font-size:.95rem}th{background:var(--lb)}
+.pair{display:flex;gap:10px;flex-wrap:wrap}.pair>div{flex:1;min-width:260px}.pc{background:var(--lb);border:2px solid transparent;border-radius:12px;padding:12px;margin:7px 0;cursor:pointer}.pc.sel{border-color:var(--g);background:#fff4d2}
+.tl{display:flex;gap:18px;justify-content:center;margin:18px 0}.tl button{width:110px;height:110px;border-radius:50%;border:6px solid #fff;box-shadow:0 4px 14px #0003;opacity:.55;transition:.3s}.tl button.on{opacity:1;transform:scale(1.18)}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #cfdcf2;border-top-color:var(--b);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
+@media print{body.pm #app,body.pm nav,body.pm #tp{display:none}body.pm .modal{position:static;background:none;display:block}body.pm .mb{max-height:none;box-shadow:none}body.pm .noprint{display:none}}
+@media(max-width:700px){.sl{grid-template-columns:55px 1fr 42px}}
+</style></head><body>
+<div id="app">
+<header><b>🏙 SMART CITY — AQTOBE 2050</b><div class="bar"><i id="pb"></i></div><span class="chip" id="sc">0 баллов</span><span class="chip" id="tm">⏱ 00:00</span>
+<button class="ib" onclick="fs()" title="Полный экран">⛶</button><button class="ib" onclick="openM('tp')">👩‍🏫 Панель учителя</button></header>
+<div id="stage"></div></div>
+<nav id="nv"></nav>
+<div class="modal" id="tp"><div class="mb" id="tpb"></div></div>
+<div class="modal" id="meth"><div class="mb" id="methb"></div></div>
+<div class="modal" id="pres"><div class="mb" id="presb"></div></div>
+<script>
+const T=['Организация','Актуализация','Ошибка ИИ','Исследование','Группы','Мозаика','Индивидуально','Рефлексия','AI-помощник'],DUR=[2,4,4,6,10,5,6,3,0];
+
+let S=Object.assign({step:0,name:'',done:{},goals:[],show:true,man:{},txt:{},ch:{},pp:{},pc:false,ta:{},td:false,tl:null,lvl:'A'},JSON.parse(localStorage.getItem('m741')||'{}'));
+S.name=S.name||'Туркестанова Назира Николаевна';
+const save=()=>{try{localStorage.setItem('m741',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const pts=p=>Object.entries(S.done).filter(([k])=>k.startsWith(p)).reduce((a,[,v])=>a+v,0);
+const man=()=>Object.values(S.man).reduce((a,b)=>a+(+b||0),0);
+const gmax=()=>Math.max(0,...[0,1,2,3].map(t=>pts('grp'+t)));const total=()=>pts('act')+gmax()+pts('ind'),maxT=()=>10;
+const num=v=>String(v).replace('-','−').replace('.',',');
+function fmt(k,b){let s='y = ';if(k==0)return s+num(b);s+=(k==1?'':k==-1?'−':num(k))+'x';if(b>0)s+=' + '+num(b);if(b<0)s+=' − '+num(-b);return s}
+const rel=(k1,b1,k2,b2)=>k1!=k2?0:b1!=b2?1:2;
+const RT=['Прямые пересекаются (k₁ ≠ k₂)','Прямые параллельны (k₁ = k₂, b₁ ≠ b₂)','Прямые совпадают (k₁ = k₂, b₁ = b₂)'];
+function plot(ls,pt){let s='<svg viewBox="0 0 400 400" class="gr"><rect width="400" height="400" fill="#fff"/>';
+for(let i=-10;i<=10;i++){const p=200+i*20;s+=`<path d="M${p} 0V400M0 ${p}H400" stroke="${i?'#dbe5f3':'#0a2a5e'}" stroke-width="${i?1:2}"/>`;if(i&&i%2==0)s+=`<text x="${p-5}" y="214" font-size="9" fill="#456">${i}</text><text x="204" y="${203-i*20}" font-size="9" fill="#456">${i}</text>`}
+s+='<text x="384" y="192" font-size="14" font-weight="700">x</text><text x="206" y="14" font-size="14" font-weight="700">y</text>';
+ls.forEach((l,i)=>{s+=`<path d="M0 ${200+200*l.k-20*l.b}L400 ${200-200*l.k-20*l.b}" stroke="${l.c}" stroke-width="${l.d?3:5}" ${l.d?'stroke-dasharray="9 7"':''} fill="none"/>`});
+if(pt&&Math.abs(pt[0])<=10&&Math.abs(pt[1])<=10)s+=`<circle cx="${200+20*pt[0]}" cy="${200-20*pt[1]}" r="7" fill="#d4a63a" stroke="#0a2a5e" stroke-width="2"/>`;
+return s+'</svg>'}
+function award(id,p){if(!(id in S.done)){S.done[id]=p;upd()}save()}
+function opts(id,o,a,p){const c=S.ch[id];return o.map((t,i)=>`<button class="op ${c==null?'':S.show?(i==a?'ok':c==i?'bad':''):(c==i?'sel':'')}" ${c==null?'':'disabled'} onclick="pick('${id}',${i},${a},${p})">${t}</button>`).join('')+(c==null?'':`<div class="fb ${c==a?'good':'warn'}">${c==a?'✓ Верно!'+(p?' +'+p+' б.':''):S.show?'✗ Неверно. Правильный ответ: '+o[a]:'Ответ принят'}</div>`)}
+function pick(id,i,a,p){S.ch[id]=i;if(i==a&&p)award(id,p);save();render()}
+function tx(id,ph,rows){return `<textarea id="x_${id}" placeholder="${ph}" oninput="S.txt['${id}']=this.value;save()">${S.txt[id]||''}</textarea>`}
+/* LAB */
+let L={k1:1,b1:2,k2:-1,b2:4};
+const RT3=['пересекаются','параллельны','совпадают'];
+const r2=v=>num(+(+v).toFixed(2));
+function labOut(){const{k1,b1,k2,b2}=L,r=rel(k1,b1,k2,b2),d=k1-k2,e=b2-b1;let pt=null,info=RT[r];
+ if(r==0){const x=e/d,y=k1*x+b1;pt=[x,y];info+=`<br>Одно решение: <b>(${r2(x)}; ${r2(y)})</b>`}else info+=r==1?'<br>0·x = число ≠ 0 — решений нет':'<br>0·x = 0 — любое x является решением';
+ $('#lg').innerHTML=plot([{k:k1,b:b1,c:'#e03a3a'},{k:k2,b:b2,c:'#1b6fe0',d:r==2}],pt);
+ $('#li').innerHTML=`<span class="c1">${fmt(k1,b1)}</span><br><span class="c2">${fmt(k2,b2)}</span><div class="st">(k₁ − k₂)x = b₂ − b₁<br>(${num(k1)} − ${num(k2)})x = ${num(b2)} − ${num(b1)}<br>${info}</div>`}
+function lset(n,v){L[n]=+v;$('#v_'+n).textContent=num(v);labOut()}
+function lpre(i){L=[{k1:1,b1:2,k2:-1,b2:4},{k1:1,b1:2,k2:1,b2:-1},{k1:1,b1:2,k2:1,b2:2}][i];render()}
+const sl=(n,l,c)=>`<div class="sl"><span class="${c}">${l}</span><input type="range" min="-5" max="5" step="0.5" value="${L[n]}" oninput="lset('${n}',this.value)"><b id="v_${n}">${num(L[n])}</b></div>`;
+function kw(t,min){return t.length>=min&&/коэф|k|наклон|b/i.test(t)&&/парал|пересек|совпад|одинак|равн|разн|различ/i.test(t)}
+function labCheck(){const ok=kw(S.txt.lab||'',30);$('#lf').innerHTML=ok?'<span class="good">✓ В выводе есть связь расположения с коэффициентами.</span>':'<span class="warn">Укажите, как k и b связаны с числом решений (не менее 30 символов).</span>'}
+function plotQ(ls,xm,ym){const o=44,X=x=>o+x/xm*360,Y=y=>356-y/ym*346,cols=['#e03a3a','#1b6fe0'];
+ let g=`<svg viewBox="0 0 420 400" class="gr"><defs><clipPath id="cq"><rect x="${o}" y="10" width="360" height="346"/></clipPath></defs><rect width="420" height="400" fill="#fff"/>`;
+ for(let i=0;i<=5;i++){const x=xm*i/5,y=ym*i/5;g+=`<path d="M${X(x)} 10V356M${o} ${Y(y)}H404" stroke="#dbe5f3"/><text x="${X(x)-8}" y="372" font-size="10">${x}</text><text x="2" y="${Y(y)+3}" font-size="10">${y}</text>`}
+ g+=`<path d="M${o} 10V356H404" stroke="#0a2a5e" stroke-width="2" fill="none"/>`;
+ ls.forEach((l,i)=>{g+=`<path clip-path="url(#cq)" d="M${X(0)} ${Y(l.b)}L${X(xm)} ${Y(l.k*xm+l.b)}" stroke="${cols[i]}" stroke-width="${l.d?3:5}" ${l.d?'stroke-dasharray="9 7"':''} fill="none"/>`});
+ return g+'<text x="405" y="388" font-size="12" font-weight="700">x</text><text x="48" y="22" font-size="12" font-weight="700">y</text></svg>'}
+/* GROUP */
+const TEAMS=[{n:'SMART TRANSPORT',task:'Такси А: посадка 300 ₸, 100 ₸/км. Такси В: посадка 500 ₸, 60 ₸/км. Найдите расстояние равной стоимости и выгодный тариф.',m:[100,300,60,500],rel:0,xm:10,ym:1400,cc:/5/,hint:'Поддержка: y = (цена за км)·x + посадка; таблица значений при x = 0 и x = 5.'},
+{n:'SMART ENERGY',task:'Компания А: 1000 ₸ + 20 ₸/кВт·ч. Компания В: 1500 ₸ + 20 ₸/кВт·ч. Сравните стоимость при 100 кВт·ч.',m:[20,1000,20,1500],rel:1,xm:100,ym:3500,cc:/500/,hint:'Поддержка: найдите значения при x = 0 и x = 100.'},
+{n:'SMART WATER',task:'Два резервуара по 1000 л. Расход 40 и 20 л/мин. Найдите общую точку и время опустошения каждого.',m:[-40,1000,-20,1000],rel:0,xm:50,ym:1000,cc:/25|перв/i,hint:'Поддержка: объём убывает, поэтому k отрицательный; при x = 0 объём равен 1000.'},
+{n:'SMART INTERNET',task:'Тариф А: 2000 ₸ + 100 ₸/ГБ. Тариф В: 2000 ₸ + 200 ₸ за 2 ГБ, оплата пропорциональна. Сравните тарифы.',m:[100,2000,100,2000],rel:2,xm:10,ym:3000,cc:/одинак|равн|совпад/i,hint:'Поддержка: сколько стоит 1 ГБ у тарифа В?'}];
+let gt=0,GS=[{},{},{},{}];
+function gtab(i){gt=i;render()}
+function gModels(){const t=TEAMS[gt],g=GS[gt],v=['k1','b1','k2','b2'].map(n=>parseFloat(String(g[n]||'').replace(',','.')));
+ const ok=v.every((x,i)=>x===t.m[i]);g.ok=ok;g.f1=ok?'<span class="good">✓ Модели составлены верно (+1 б.)</span>':'<span class="warn">✗ Проверьте коэффициенты: k — изменение за единицу, b — начальное значение.</span>';if(ok)award('grp'+gt+'a',1);render()}
+function gPlot(){if(!GS[gt].ok)return;GS[gt].built=1;award('grp'+gt+'d',1);render()}
+function gJ(){const t=TEAMS[gt],g=GS[gt],ok=S.ch['gr'+gt]===t.rel&&kw(S.txt['gj'+gt]||'',20);g.f3=ok?'<span class="good">✓ Расположение обосновано сравнением k и b (+1 б.)</span>':'<span class="warn">Выберите расположение и обоснуйте его сравнением k и b (не менее 20 символов).</span>';if(ok)award('grp'+gt+'b',1);render()}
+function gC(){const t=TEAMS[gt],g=GS[gt],x=S.txt['gc'+gt]||'',ok=x.length>=4&&t.cc.test(x);g.f4=ok?'<span class="good">✓ Практический вывод верный (+1 б.)</span>':'<span class="warn">Вывод должен отвечать на вопрос задачи (с числом или сравнением).</span>';if(ok)award('grp'+gt+'c',1);render()}
+function present(){$('#presb').innerHTML='<h2>Презентация результатов команд</h2>'+TEAMS.map((t,i)=>`<div class="card"><h3>Команда ${i+1}: ${t.n}</h3><p>${fmt(GS[i].k1||'?',GS[i].b1||'?')} и ${fmt(GS[i].k2||'?',GS[i].b2||'?')}</p><p><i>${esc(S.txt['gc'+i]||'Вывод пока не записан')}</i></p><b>Баллы: ${pts('grp'+i)} / 4</b></div>`).join('')+'<button class="btn s" onclick="closeM(\'pres\')">Закрыть</button>';openM('pres')}
+/* INDIVIDUAL */
+const IQ=[{t:'y = −2x + 5 и y = 3x + 5. Как расположены графики?',o:RT3,a:0},{t:'y = 4x + 2 и y = 4x − 5. Как расположены графики?',o:RT3,a:1},{t:'При каком m совпадают y = mx + 3 и y = 5x + 3? (число)',n:1,a:5},{t:'Тарифы y = 200x + 400 и y = 100x + 900. При каком расстоянии (км) цены равны? Запишите решение.',n:1,a:5}];
+function isel(q,i){if(S.td)return;S.ta[q]=i;save();render()}
+function ifin(){IQ.forEach((d,q)=>{const v=S.ta[q],j=(S.ta['j'+q]||'').trim(),a=d.n?(v!==undefined&&v!==''&&+String(v).replace(',','.')===d.a):v===d.a;S.done['ind'+q]=a&&j.length>=10?1:0;S.ta['m'+q]=a?(j.length>=10?'✓ +1 б.':'Ответ верный, но нет письменного обоснования'):'✗ 0 б.'});S.td=true;upd();save();render()}
+function ireset(){S.ta={};S.td=false;for(let q=0;q<4;q++)delete S.done['ind'+q];save();upd();render()}
+/* AI MATH ASSISTANT */
+/* ===== Настройки подключения ИИ (ключи сюда НЕ записываются) =====
+   endpoint — адрес ВАШЕГО сервера-посредника (например, '/api/ai'). Секретный ключ хранится только на сервере. */
+const AI_CONFIG={endpoint:'/api/ai',timeoutMs:15000,headers:{}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const AIE=['Две прямые «наклонены» по-разному, если k разные — тогда они обязательно где-то встретятся. Это точка пересечения.','Если k одинаковые, наклон один и тот же. Если b разные, прямые пересекают ось y в разных местах — они идут рядом и никогда не встретятся.','Если и k, и b одинаковы, это одна и та же функция: прямые лежат друг на друге, общих точек бесконечно много.'];
+const EX=['y = 2x + 1 и y = −x + 4: k₁ = 2 ≠ k₂ = −1. Приравняем: 2x + 1 = −x + 4, x = 1, y = 3 → точка (1; 3).','y = 2x + 1 и y = 2x − 3: k равны (2), b различны (1 и −3) → параллельны.','y = 2x + 1 и 2y = 4x + 2: делим второе на 2, получаем y = 2x + 1 → прямые совпадают.'];
+let ait=0,ai={log:[],busy:false,task:null,hi:0,res:'',k:3};
+function mkTask(l){
+ if(l=='A'){const r=R(0,2),k1=R(-4,4)||1,b1=R(-5,5);let k2=k1,b2=b1;if(r==0){do k2=R(-4,4);while(k2==k1)}if(r==1){do b2=R(-5,5);while(b2==b1)}if(r==0)b2=R(-5,5);
+  const nm=['пересекаются','параллельны','совпадают'];
+  return{type:'rel',txt:`Определите расположение прямых: ${fmt(k1,b1)} и ${fmt(k2,b2)}.`,ans:r,show:'Ответ: '+nm[r],steps:[`1) Угловые коэффициенты: k₁ = ${num(k1)}, k₂ = ${num(k2)}.`,k1!=k2?'2) k₁ ≠ k₂ → прямые пересекаются.':`2) k₁ = k₂. Сравниваем b: b₁ = ${num(b1)}, b₂ = ${num(b2)}.`,...(k1==k2?[b1!=b2?'3) b₁ ≠ b₂ → параллельны.':'3) b₁ = b₂ → прямые совпадают.']:[])],hints:['Сначала сравните угловые коэффициенты.','Если k равны — сравните свободные коэффициенты b.']}}
+ if(l=='B'){if(R(0,1)){const m=R(1,3)*(R(0,1)?1:-1),a=R(-4,4)||2,b=R(-4,4),c=R(-4,4);
+  return{type:'num',txt:`При каком k прямые y = (k ${m>0?'+':'−'} ${Math.abs(m)})x + ${num(b)} и ${fmt(a,c)} параллельны? Введите число.`,ans:a-m,show:'Ответ: k = '+num(a-m),steps:[`1) Параллельность: угловые коэффициенты равны, b различны.`,`2) k ${m>0?'+':'−'} ${Math.abs(m)} = ${num(a)}.`,`3) k = ${num(a-m)}.`],hints:['Приравняйте выражение в скобках ко второму угловому коэффициенту.','Затем перенесите число в правую часть.']}}
+  const x0=R(-3,3),y0=R(-4,4);let k1=R(-3,3)||1,k2;do k2=R(-3,3);while(k2==k1);const b1=y0-k1*x0,b2=y0-k2*x0;
+  return{type:'pt',txt:`Найдите точку пересечения прямых ${fmt(k1,b1)} и ${fmt(k2,b2)}. Формат: (x; y).`,ans:[x0,y0],show:`Ответ: (${num(x0)}; ${num(y0)})`,steps:[`1) Приравняем: ${num(k1)}x + ${num(b1)} = ${num(k2)}x + ${num(b2)}.`,`2) (${num(k1)} − ${num(k2)})x = ${num(b2)} − ${num(b1)}, x = ${num(x0)}.`,`3) y = ${num(k1)}·${num(x0)} + ${num(b1)} = ${num(y0)}.`],hints:['Приравняйте правые части уравнений.','Найдите x, затем подставьте в любую формулу и найдите y.']}}
+ const k=R(-4,4)||2,b=R(-4,4),p=R(-5,5);
+ return{type:'kb',txt:`Составьте функцию y = kx + b, параллельную ${fmt(k,b)} и проходящую через точку (0; ${num(p)}). Введите k и b через «;».`,ans:[k,p],show:`Ответ: k = ${num(k)}; b = ${num(p)}`,steps:[`1) Параллельные прямые имеют равные k: k = ${num(k)}.`,`2) Точка (0; ${num(p)}) лежит на оси y, поэтому b = ${num(p)}.`,`3) Функция: ${fmt(k,p)}${p==b?' (совпадёт с данной — выберите другой b, если нужны именно разные прямые).':'.'}`],hints:['Что общего у параллельных прямых?','Подставьте x = 0: чему равен y?']}}
+function chk(t,v){v=String(v).toLowerCase();if(t.type=='rel')return(/парал/.test(v)?1:/совп/.test(v)?2:/пересек/.test(v)?0:-1)==t.ans;
+ const p=v.replace(/[()]/g,'').replace(/−/g,'-').split(';').map(s=>parseFloat(s.replace(',','.')));
+ return Array.isArray(t.ans)?p.length==t.ans.length&&t.ans.every((a,i)=>p[i]===a):p[0]===t.ans}
+function localAI(c){
+ if(c.type=='gen'){ai.task=mkTask(c.level);return ai.task.txt+'\nВведите ответ в поле ниже: проверка автоматическая.'}
+ if(c.type=='explain')return AIE[c.c]+'\nПример: '+EX[c.c];
+ if(c.type=='chat'){const q=(c.q||'').toLowerCase();return /совп/.test(q)?AIE[2]:/парал/.test(q)?AIE[1]:/пересек|точк/.test(q)?AIE[0]+'\nКоординаты точки: x = (b₂ − b₁) / (k₁ − k₂), y = k₁x + b₁.':'Сравните угловые коэффициенты k. Разные → пересекаются. Равные → сравните b: разные → параллельны, равные → совпадают. Спросите про пересечение, параллельность или совпадение.'}
+ if(c.type=='check'){const t=c.q||'';if(t.length<15)return 'Слишком короткое обоснование: добавьте рассуждение.';return 'Анализ обоснования:\n'+[/коэф|k/i.test(t)?'✓ упомянуты коэффициенты':'✗ не упомянуты коэффициенты',/парал|пересек|совпад/i.test(t)?'✓ назван случай расположения':'✗ не назван случай расположения',/одинак|равн|различ|разн|≠|=/i.test(t)?'✓ есть сравнение значений':'✗ нет сравнения значений'].join('\n')}
+ return 'Не удалось подготовить ответ локально.'}
+async function askAI(prompt,ctx={}){
+ const loc=()=>({text:localAI(ctx),src:'local'});
+ if(S.aimode!=='api'||!AI_CONFIG.endpoint)return loc();
+ if(!navigator.onLine)return{...loc(),note:'Нет соединения с интернетом — использованы локальные материалы.'};
+ const c=new AbortController(),tm=setTimeout(()=>c.abort(),AI_CONFIG.timeoutMs);
+ try{const r=await fetch(AI_CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',...AI_CONFIG.headers},body:JSON.stringify({prompt,topic:'linear-functions-grade7',ctx}),signal:c.signal});
+  if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();if(!d.text)throw new Error('пустой ответ');
+  if(ctx.type=='gen')ai.task=null;return{text:String(d.text),src:'api'}}
+ catch(e){return{...loc(),note:'ИИ-сервис недоступен ('+(e.name=='AbortError'?'тайм-аут':e.message)+') — автоматически использованы локальные материалы.'}}
+ finally{clearTimeout(tm)}}
+function winHTML(){return ai.log.map(m=>`<div class="st" style="border-color:${m.src=='api'?'#2f80ed':'#d4a63a'}"><small>${m.src=='api'?'🌐 ИИ-сервис':'💡 Локальный помощник'}</small><div><b>${esc(m.q)}</b></div><div>${esc(m.text).replace(/\n/g,'<br>')}</div>${m.note?`<div class="warn">${esc(m.note)}</div>`:''}</div>`).join('')+(ai.busy?'<div class="st"><span class="spin"></span> Готовлю ответ…</div>':'')||'<div class="st">Здесь появятся ответы помощника.</div>'}
+function updWin(){const w=$('#aiwin');if(w){w.innerHTML=winHTML();w.scrollTop=w.scrollHeight}}
+async function aiRun(label,prompt,ctx){if(ai.busy)return;ai.busy=true;updWin();const t0=Date.now();const r=await askAI(prompt,ctx);
+ if(r.src=='local'&&Date.now()-t0<450)await new Promise(s=>setTimeout(s,450-(Date.now()-t0)));
+ ai.busy=false;ai.log=ai.log.concat([{q:label,...r}]).slice(-20);
+ if(ctx.type=='gen'){ai.hi=0;ai.res='';const e=$('#aitask');if(e)e.innerHTML=taskHTML()}updWin()}
+const aiGen=l=>aiRun('Новое задание, уровень '+l,`Составь одно задание уровня ${l} (A — базовый, B — средний, C — высокий) по теме «Взаимное расположение графиков линейных функций», 7 класс, с ответом.`,{type:'gen',level:l});
+const aiExp=i=>aiRun('Объясни: '+RT[i],`Объясни простыми словами для ученика 7 класса: ${RT[i]}. Приведи пример.`,{type:'explain',c:i});
+function aiAsk(){const q=$('#aiq').value.trim();if(q)aiRun(q,'Ответь ученику 7 класса по теме расположения графиков линейных функций: '+q,{type:'chat',q})}
+function aiChk(){const t=$('#aix').value;S.txt.aix=t;save();aiRun('Проверка обоснования','Проверь математическое обоснование ученика и дай краткие рекомендации: '+t,{type:'check',q:t})}
+function taskHTML(){const t=ai.task;if(!t)return '<div class="st">Выберите уровень, чтобы получить задание.</div>';
+ return `<div class="st"><b>${esc(t.txt)}</b></div><input type="text" id="aia" placeholder="${t.type=='rel'?'пересекаются / параллельны / совпадают':t.type=='pt'?'(x; y)':t.type=='kb'?'k; b':'число'}"><p><button class="btn s" onclick="aiCheck()">Проверить</button> <button class="btn s o" onclick="aiHint()">Подсказка</button> <button class="btn s o" onclick="aiSteps()">Решение по шагам</button></p><div id="aires" class="fb">${ai.res}</div>`}
+function aiCheck(){const t=ai.task;if(!t)return;const ok=chk(t,$('#aia').value);ai.res=ok?'<span class="good">✓ Верно!</span>':'<span class="warn">✗ Пока неверно. Нажмите «Подсказка».</span>';$('#aires').innerHTML=ai.res}
+function aiHint(){const t=ai.task;if(!t)return;ai.log=ai.log.concat([{q:'Подсказка',text:t.hints[Math.min(ai.hi++,t.hints.length-1)],src:'local'}]);updWin()}
+function aiSteps(){const t=ai.task;if(!t)return;ai.log=ai.log.concat([{q:'Решение по шагам',text:t.steps.join('\n')+(S.show?'\n'+t.show:''),src:'local'}]);updWin()}
+function setMode(m){if(m=='api'&&!AI_CONFIG.endpoint){$('#aimsg').innerHTML='<span class="warn">Режим ИИ станет доступен после указания адреса сервера-посредника в AI_CONFIG.endpoint. Пока работает локальный режим.</span>';return}S.aimode=m;save();render()}
+function aiK(v){ai.k=+v;$('#aik').textContent=num(v);$('#aig').innerHTML=plot([{k:2,b:1,c:'#e03a3a'},{k:ai.k,b:-1,c:'#1b6fe0'}]);$('#aii').textContent=ai.k==2?'k₂ = k₁: прямые параллельны':'k₂ ≠ k₁: прямые пересекаются'}
+/* SECTIONS */
+const SEC=[()=>`<div class="card hero"><div class="gold" style="font-weight:700">Средняя школа-гимназия №9, г. Актобе</div><h1>SMART CITY — AQTOBE 2050</h1><h2 style="color:#fff">Математика города будущего</h2><p>Тема: взаимное расположение графиков линейных функций · 7 класс · 7.4.1.8</p><p>Учитель: <input type="text" value="${esc(S.name)}" oninput="S.name=this.value;save()"></p><p style="font-style:italic">«Сегодня мы — проектировщики Актобе 2050. Как математика помогает принимать обоснованные решения?»</p><p><button class="btn" onclick="go(1)">Начать урок</button></p></div>
+<div class="grid"><div class="card"><h3>Цель урока</h3><p>Не только определить, но и <b>доказать</b> расположение графиков: сравнивать коэффициенты, строить модели, проверять выводы ИИ.</p><p><b>Ценность месяца:</b> единство и солидарность — «Единый город — единая команда».</p></div><div class="card"><h3>Роли в команде</h3><p>Аналитик · Вычислитель · График · Спикер</p><p>Четыре команды: Transport, Energy, Water, Internet.</p></div></div>`,
+()=>{const Q=[['Для y = −3x + 7 назовите угловой коэффициент k.',['−3','7','3','−7'],0,1],['Как изменяется y при увеличении x на 1 (y = −3x + 7)?',['уменьшается на 3','увеличивается на 3','уменьшается на 7','не меняется'],0,0],['Для y = −3x + 7 назовите свободный коэффициент b.',['7','−3','−7','3'],0,1],['В какой точке график пересекает ось Oy?',['(0; 7)','(7; 0)','(0; −3)','(−3; 0)'],0,0]];
+ return `<h2>Актуализация: блиц</h2><p>1 балл — верный k, 1 балл — верный b. Остальные вопросы — устная обратная связь. Набрано: ${pts('act')} из 2.</p><div class="grid">${Q.map((q,i)=>`<div class="card"><b>${i+1}. ${q[0]}</b>${opts('act'+i,q[1],q[2],q[3])}</div>`).join('')}</div>`},
+()=>`<h2>Поймай ошибку ИИ</h2><div class="grid"><div class="card"><div class="st" style="border-color:#2f80ed"><small>🤖 Учебная имитация ответа ИИ</small><br><b>«Графики y = 2x + 1 и y = 2x − 3 пересекаются».</b></div><b>Гипотеза в паре: ИИ прав?</b>${opts('p0',['Да, прав','Нет, ошибся'],1,0)}${S.ch.p0!=null?`<b>Проверим равенство 2x + 1 = 2x − 3. Что получится?</b>${opts('p1',['1 = −3 — противоречие','x = 2','x = 0'],0,0)}`:''}${S.ch.p1!=null?`<div class="st">${S.ch.p1==0?'Равенство неверно при любом x: общих точек нет → прямые параллельны (k равны, b различны). Ответ ИИ нужно проверять математически.':'Перенесите слагаемые: 2x − 2x = −3 − 1, получится 0 = −4. Такого x не существует.'}</div>`:''}<p>Почему рисунка недостаточно для доказательства?</p>${tx('prob','Ваше объяснение')}</div><div class="card">${plot([{k:2,b:1,c:'#e03a3a'},{k:2,b:-3,c:'#1b6fe0'}])}<p style="text-align:center">Рисунок подтверждает вывод, но доказывает его только сравнение коэффициентов.</p></div></div>`,
+()=>`<h2>Исследовательская лаборатория</h2><div class="tabs"><button onclick="lpre(0)">а) y = x + 2 и y = −x + 4</button><button onclick="lpre(1)">б) y = x + 2 и y = x − 1</button><button onclick="lpre(2)">в) y = x + 2 и y = x + 2</button></div><div class="grid"><div class="card" id="lg"></div><div class="card"><div id="li"></div>${sl('k1','k₁','c1')}${sl('b1','b₁','c1')}${sl('k2','k₂','c2')}${sl('b2','b₂','c2')}</div></div><div class="card"><h3>Запишите три правила</h3><p>Сколько решений в каждом случае и почему?</p>${tx('lab','Три правила: сравнение k и b → число решений')}<p><button class="btn s" onclick="labCheck()">Проверить вывод</button></p><div id="lf" class="fb"></div></div>`,
+()=>{const t=TEAMS[gt],g=GS[gt];return `<h2>Групповая работа</h2><div class="tabs">${TEAMS.map((x,i)=>`<button class="${i==gt?'on':''}" onclick="gtab(${i})">${i+1}. ${x.n}</button>`).join('')}<button onclick="present()">Презентация результатов</button></div><div class="card"><div class="st"><b>Инструкция:</b> 1) составьте две функции; 2) постройте графики по двум точкам; 3) обоснуйте расположение сравнением k и b; 4) сформулируйте практический вывод.</div><p><b>${t.n}.</b> ${t.task}</p>${S.show?`<p><i>${t.hint}</i></p>`:''}<div class="grid"><div><b>1. Модели:</b> y = k₁x + b₁ (А), y = k₂x + b₂ (В)${['k1','b1','k2','b2'].map(n=>`<div class="sl"><span>${n.replace('1','₁').replace('2','₂')}</span><input type="number" step="any" value="${g[n]??''}" oninput="GS[${gt}].${n}=this.value"><b></b></div>`).join('')}<button class="btn s" onclick="gModels()">Проверить модели</button> ${g.ok?'<button class="btn s o" onclick="gPlot()">Построить графики</button>':''}<div class="fb">${g.f1||''}</div></div><div>${g.built?plotQ([{k:t.m[0],b:t.m[1],c:''},{k:t.m[2],b:t.m[3],d:t.rel==2}],t.xm,t.ym)+'<p style="text-align:center">Красная — А, синяя — В</p>':'<div class="st">График появится после верных моделей.</div>'}</div></div><b>3. Расположение</b>${opts('gr'+gt,RT3,t.rel,0)}${tx('gj'+gt,'Обоснуйте сравнением k и b')}<p><button class="btn s" onclick="gJ()">Проверить обоснование</button></p><div class="fb">${g.f3||''}</div><b>4. Практический вывод</b>${tx('gc'+gt,'Практический вывод')}<p><button class="btn s" onclick="gC()">Проверить вывод</button></p><div class="fb">${g.f4||''}</div><div class="st"><b>Критерии (4 балла):</b> модели — 1; графики — 1; обоснование — 1; практический вывод — 1. Баллы команды: ${pts('grp'+gt)} / 4</div></div>`},
+()=>{const Q=[['Какие графики параллельны?',['1 и 3','2 и 4','1 и 2','3 и 4'],0],['Какие графики совпадают?',['1 и 3','2 и 4','1 и 2','3 и 4'],1],['Когда результаты команд 1 и 2 равны?',['x = 2, y = 8','x = 1, y = 6','x = 3, y = 11','x = 4, y = 14'],0],['Сколько наборов соберут вместе к концу 5-го дня?',['59','54','61','42'],0]];
+ return `<h2>Математическая мозаика</h2><p>«Единый город — единая команда». x — дни, y — число наборов (данные условные).</p><div class="card"><table><tr><th>Команда</th><th>Функция</th></tr><tr><td>1</td><td>y = 2x + 4</td></tr><tr><td>2</td><td>y = 3x + 2</td></tr><tr><td>3</td><td>y = 2x + 1</td></tr><tr><td>4</td><td>y = 3x + 2</td></tr></table></div><div class="grid">${Q.map((q,i)=>`<div class="card"><b>Команда ${i+1}. ${q[0]}</b>${opts('mz'+i,q[1],q[2],0)}</div>`).join('')}</div><div class="st"><b>Девиз:</b> «Разные функции — единая цель!» Обменяйтесь результатами и проверьте друг друга. Почему важен вклад каждой команды?</div>`},
+()=>{const r=pts('ind');return `<h2>Индивидуальная работа</h2><p>Ответ и письменное обоснование. По 1 баллу за задание. Учитель проверяет аргументацию.</p>${IQ.map((d,q)=>{const v=S.ta[q];let h=`<b>${q+1}. ${d.t}</b>`;if(d.o)h+=d.o.map((t,i)=>`<button class="op ${S.td&&S.show?(i==d.a?'ok':v===i?'bad':''):v===i?'sel':''}" onclick="isel(${q},${i})">${t}</button>`).join('');else h+=`<input type="number" step="any" value="${v??''}" ${S.td?'disabled':''} oninput="S.ta[${q}]=this.value;save()">`;h+=`<textarea placeholder="Обоснование" ${S.td?'disabled':''} oninput="S.ta['j${q}']=this.value;save()">${esc(S.ta['j'+q]||'')}</textarea>`;if(S.td)h+=`<div class="fb ${S.done['ind'+q]?'good':'warn'}">${S.ta['m'+q]}</div>`;return `<div class="card">${h}</div>`}).join('')}${S.td?`<div class="card hero"><h2 style="color:#fff">Результат: ${r} из 4</h2><button class="btn" onclick="ireset()">Пройти заново</button></div>`:'<button class="btn" onclick="ifin()">Проверить</button>'}`},
+()=>`<h2>Рефлексия</h2><div class="card"><h3>Выходной билет</h3><p>Чтобы обосновать расположение графиков, я сравниваю…</p>${tx('r1','')}<p>Мне ещё нужно потренироваться в…</p>${tx('r2','')}<p>Один пример взаимопомощи на уроке:</p>${tx('r3','')}<h3>Математический светофор</h3><div class="tl">${[['g','#1f9d55','Всё понял'],['y','#e8b923','Есть затруднения'],['r','#d64545','Нужна помощь']].map(([k,c,n])=>`<button class="${S.tl==k?'on':''}" style="background:${c};color:#fff;font-weight:700" onclick="S.tl='${k}';save();render()">${n}</button>`).join('')}</div>${S.tl?`<div class="st">${{g:'Отлично! Вы можете объяснить тему другому.',y:'Хорошо, что заметили. Вернитесь к лаборатории.',r:'Это нормально. Обратитесь к учителю и повторите правила.'}[S.tl]}</div>`:''}</div><div class="card hero"><h2 style="color:#fff">Итог: ${total()} из 10 баллов</h2><p>Актуализация ${pts('act')}/2 · Группа ${gmax()}/4 · Индивидуально ${pts('ind')}/4</p></div>`,
+()=>`<h2>AI Math Assistant</h2><div class="card"><div class="tabs"><button class="${S.aimode!='api'?'on':''}" onclick="setMode('local')">💡 Локальный режим</button><button class="${S.aimode=='api'?'on':''}" onclick="setMode('api')">🌐 Режим ИИ${AI_CONFIG.endpoint?'':' (нужна настройка)'}</button></div><div id="aimsg" class="fb">${S.aimode=='api'?'ИИ-сервис подключён через посредника; при сбое автоматически включаются локальные материалы.':'Работает без интернета: банк заданий, подсказки, проверка и пошаговые решения.'}</div>
+<div class="tabs">${['Генератор заданий','Помощник','Проверка обоснования','Визуализация','Подключение ИИ'].map((n,i)=>`<button class="${i==ait?'on':''}" onclick="ait=${i};render()">${n}</button>`).join('')}</div>${[
+`<p>Выберите уровень — получите новое задание из шаблонов:</p>${['A','B','C'].map(l=>`<button class="btn s" onclick="aiGen('${l}')">Уровень ${l}</button> `).join('')}<div id="aitask">${taskHTML()}</div><p><b>Как учитель использует Claude:</b> «Составь 5 заданий уровня B по теме «взаимное расположение графиков линейных функций», 7 класс, с ответами и критериями» — затем проверяет и правит результат.</p>`,
+`<p>Выберите случай или задайте свой вопрос:</p>${RT.map((t,i)=>`<button class="op" onclick="aiExp(${i})">${t}</button>`).join('')}<input type="text" id="aiq" placeholder="Например: когда прямые параллельны?" onkeydown="if(event.key=='Enter')aiAsk()"><p><button class="btn s" onclick="aiAsk()">Спросить</button></p>`,
+`<p>Введите обоснование ученика:</p><textarea id="aix">${esc(S.txt.aix||'')}</textarea><p><button class="btn s" onclick="aiChk()">Проанализировать</button></p>`,
+`<p>y = 2x + 1 (красная) и y = k₂x − 1 (синяя). Меняйте k₂: <b id="aik">${num(ai.k)}</b></p><input type="range" min="-5" max="5" step="0.5" value="${ai.k}" style="width:100%" oninput="aiK(this.value)"><div id="aig"></div><div class="st" id="aii"></div>`,
+`<p>Режим ИИ работает через ваш <b>сервер-посредник</b>. Секретный ключ в HTML не хранится никогда.</p><ol><li>Запустите сервер (пример ниже) и сохраните ключ в его переменной окружения.</li><li>В блоке <code>AI_CONFIG</code> в начале AI-модуля укажите <code>endpoint</code> — адрес сервера.</li><li>Переключитесь на «Режим ИИ». При ошибке, тайм-ауте или отсутствии интернета включатся локальные материалы.</li></ol><pre style="background:#0a2a5e;color:#e6f0ff;padding:12px;border-radius:12px;overflow:auto;font-size:.8rem">// server.js (Node 18+, express). Ключ: ANTHROPIC_API_KEY
+app.post('/api/ai', async (req,res)=>{
+ const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+  headers:{'x-api-key':process.env.ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','content-type':'application/json'},
+  body:JSON.stringify({model:'МОДЕЛЬ',max_tokens:600,system:'Ты помощник учителя математики, 7 класс.',messages:[{role:'user',content:req.body.prompt}]})});
+ const d=await r.json();res.json({text:d.content?.[0]?.text||''})})</pre>`][ait]}</div><div class="card"><h3>Окно ответов</h3><div id="aiwin" style="max-height:380px;overflow:auto">${winHTML()}</div></div>`];
+/* CORE */
+function upd(){$('#sc').textContent=total()+' из 10 б.'}
+function render(){$('#stage').innerHTML=SEC[S.step]();$('#pb').style.width=(S.step+1)/T.length*100+'%';
+$('#nv').innerHTML=`<button class="btn s" onclick="go(S.step-1)">◀ Назад</button>`+T.map((t,i)=>`<button class="dot ${i==S.step?'on':i<S.step?'dn':''}" title="${t}" onclick="go(${i})"></button>`).join('')+`<b style="min-width:130px;text-align:center">${S.step+1}. ${T[S.step]}</b><button class="btn s" onclick="go(S.step+1)">Далее ▶</button>`;
+if(S.step==3)labOut();if(S.step==8&&ait==3)aiK(ai.k);upd()}
+function go(i){if(i<0||i>=T.length)return;S.step=i;save();tsec=DUR[i]*60;render();scrollTo(0,0)}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+function openM(id){if(id=='tp')tp();$('#'+id).classList.add('show')}function closeM(id){$('#'+id).classList.remove('show')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target==m)m.classList.remove('show')}));
+let tsec=DUR[S.step]*60,run=false;
+setInterval(()=>{if(run&&tsec>0)tsec--;const a=Math.abs(tsec);$('#tm').textContent='⏱ '+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')+(run?'':' ⏸');$('#tm').style.background=tsec<30&&run?'#d64545':''},1000);
+function tp(){$('#tpb').innerHTML=`<h2>Панель учителя</h2><p>Этап: <b>${S.step+1}. ${T[S.step]}</b> (${DUR[S.step]?DUR[S.step]+' мин':'вне времени урока'})</p><p><button class="btn s" onclick="go(S.step-1);tp()">◀ Предыдущий</button> <button class="btn s" onclick="go(S.step+1);tp()">Следующий ▶</button> <button class="btn s o" onclick="run=!run;tp()">${run?'⏸ Пауза':'▶ Старт таймера'}</button> <button class="btn s o" onclick="tsec=DUR[S.step]*60;tp()">Сбросить таймер</button></p>
+<p>${T.map((t,i)=>`<button style="border:0;border-radius:9px;margin:2px;padding:6px 10px;background:${i==S.step?'var(--n)':'var(--lb)'};color:${i==S.step?'#fff':'var(--n)'}" onclick="go(${i});tp()">${i+1}. ${t}${DUR[i]?' · '+DUR[i]+'′':''}</button>`).join('')}</p>
+<table><tr><th>Блок</th><th>Баллы</th></tr><tr><td>Актуализация</td><td>${pts('act')} / 2</td></tr>${TEAMS.map((t,i)=>`<tr><td>Группа: ${t.n}</td><td>${pts('grp'+i)} / 4</td></tr>`).join('')}<tr><td>Групповая работа (учитывается лучший результат)</td><td>${gmax()} / 4</td></tr><tr><td>Индивидуальная работа</td><td>${pts('ind')} / 4</td></tr><tr><th>Итого</th><th>${total()} / 10</th></tr></table>
+<p><label><input type="checkbox" ${S.show?'checked':''} onchange="S.show=this.checked;save();render()"> Показывать правильные ответы и подсказки</label></p>
+<p><button class="btn s" onclick="closeM('tp');meth()">Методическая вкладка</button> <button class="btn s o" onclick="if(confirm('Сбросить все результаты?')){localStorage.removeItem('m741');location.reload()}">Сбросить результаты</button> <button class="btn s o" onclick="closeM('tp')">Закрыть</button></p>`}
+function meth(){const rows=[['0–2','Организация','Устная поддержка'],['2–6','Актуализация','1 б. — k; 1 б. — b'],['6–10','Проблемная ситуация «Поймай ошибку ИИ»','Устная обратная связь'],['10–16','Исследование','Формативное: обоснование каждого вывода'],['16–26','Групповая работа (SMART-кейсы)','4 б.: модели, графики, обоснование, вывод'],['26–31','Математическая мозаика','Устная формативная обратная связь'],['31–37','Индивидуальная работа','4 × 1 б.'],['37–40','Рефлексия','Самооценивание; итого 2 + 4 + 4 = 10 б.']];
+$('#methb').innerHTML=`<h2>Краткосрочный (поурочный) план</h2><p>Средняя школа-гимназия №9, г. Актобе · <b>SMART CITY — AQTOBE 2050. Математика города будущего</b></p><p><b>Раздел:</b> Функция. График функции. <b>Педагог:</b> ${esc(S.name)}. <b>Класс:</b> 7. <b>Продолжительность:</b> 40 минут.</p><p><b>Тема:</b> Взаимное расположение графиков линейных функций.</p><p><b>Цель обучения 7.4.1.8:</b> обосновывать взаимное расположение графиков линейных функций в зависимости от значений их коэффициентов.</p><p><b>Цели урока:</b> обосновывать пересечение, параллельность и совпадение графиков сравнением коэффициентов; строить математические модели; аргументированно проверять выводы ИИ.</p><p><b>Ценность месяца:</b> единство и солидарность — «Единый город — единая команда».</p><p><b>Методика SMART-MATH AI:</b> ситуация → модель → анализ ИИ → исследование → применение.</p><p><b>Дифференциация:</b> таблица значений и подсказки для нуждающихся в поддержке; смысл точки пересечения и ограничения модели для продвинутых.</p><p><b>Использование ИИ:</b> приём «Поймай ошибку ИИ» и AI Math Assistant (локальный демонстрационный режим, подключение API через сервер-посредник).</p><table><tr><th>Время, мин</th><th>Этап</th><th>Оценивание</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><p><b>Критерии и дескрипторы:</b> называет k и b; составляет модели; строит графики; обосновывает расположение сравнением k и b; формулирует практический вывод; находит m и точку равенства цен.</p><p class="noprint"><button class="btn s" onclick="document.body.classList.add('pm');print();document.body.classList.remove('pm')">🖨 Печать</button> <button class="btn s o" onclick="closeM('meth')">Закрыть</button></p>`;openM('meth')}
+render();
+</script></body></html>
